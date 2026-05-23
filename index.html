@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treino Plus</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./style.css" />
+  
+  <!-- Tailwind CSS Engine -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lava: '#000000',
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            glitch: ['"Rubik Glitch"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body id="root-body" class="min-h-screen text-slate-100 transition-colors duration-700 bg-slate-900 relative overflow-x-hidden selection:bg-green-500/30">
+
+  <!-- ========================================================================= -->
+  <!--                      DYNAMIC BACKGROUND SYSTEM PLATES                    -->
+  <!-- ========================================================================= -->
+
+  <!-- 1. SUN BACKGROUND PLATFORM (FÁCIL) -->
+  <div id="bg-sun" class="fixed inset-0 overflow-hidden pointer-events-none z-0 hidden">
+    <!-- Sun Core Elements -->
+    <div class="absolute -bottom-32 left-1/2 -translate-x-1/2 w-64 h-64 bg-yellow-300 rounded-full blur-[40px] opacity-35" style="will-change: opacity;"></div>
+    <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-32 h-32 bg-yellow-100 rounded-full blur-[20px] opacity-45"></div>
+    
+    <!-- Rotating Conic Sunburst Beams -->
+    <div class="absolute -bottom-[50vw] left-1/2 -translate-x-1/2 origin-center ray-spinner"
+         style="width: 100vw; height: 100vw; min-width: 800px; min-height: 800px;
+                background: repeating-conic-gradient(from 0deg, rgba(234, 179, 8, 0.12) 0deg 15deg, transparent 15deg 30deg);
+                mask-image: radial-gradient(circle at 50% 50%, black 10%, transparent 65%);
+                -webkit-mask-image: radial-gradient(circle at 50% 50%, black 10%, transparent 65%);
+                will-change: transform;">
+    </div>
+  </div>
+
+  <!-- 2. WATER BACKGROUND PLATFORM (MÉDIO) -->
+  <div id="bg-water" class="fixed inset-0 overflow-hidden pointer-events-none z-0 hidden">
+    <div class="absolute inset-0 bg-blue-900/5"></div>
+    
+    <!-- Glowing Abyssal Lumination -->
+    <div class="absolute -top-32 left-1/4 w-96 h-96 bg-cyan-400/10 rounded-full blur-[100px]" style="will-change: opacity;"></div>
+
+    <!-- Interactive Fish Elements -->
+    <!-- Fish 1 -->
+    <div class="swim-left-to-right text-cyan-400/20" style="will-change: transform;">
+      <i data-lucide="fish" class="w-16 h-16" stroke-width="1.2"></i>
+    </div>
+    
+    <!-- Fish 2 -->
+    <div class="swim-right-to-left text-cyan-300/15" style="transform: scaleX(-1); will-change: transform;">
+      <i data-lucide="fish" class="w-24 h-24" stroke-width="1.2"></i>
+    </div>
+    
+    <!-- Fish 3 -->
+    <div class="swim-left-to-right-slow text-blue-400/20" style="will-change: transform;">
+      <i data-lucide="fish" class="w-11 h-11" stroke-width="1.2"></i>
+    </div>
+
+    <!-- Active Bubbles Canvas Plate -->
+    <div id="water-bubbles" class="absolute inset-0"></div>
+  </div>
+
+  <!-- 3. FIRE BACKGROUND PLATFORM (DIFÍCIL) -->
+  <div id="bg-fire" class="fixed inset-0 overflow-hidden pointer-events-none z-0 hidden">
+    <div class="absolute inset-0 bg-red-950/20 mix-blend-multiply"></div>
+    <div class="absolute bottom-0 left-0 w-full h-[60vh] bg-gradient-to-t from-red-600/25 via-orange-500/10 to-transparent"></div>
+    
+    <!-- Spark / Flame Embers Canvas Plate -->
+    <div id="fire-embers" class="absolute inset-0"></div>
+  </div>
+
+  <!-- 4. LAVA VOID BACKGROUND PLATFORM (VOID) -->
+  <div id="bg-void" class="fixed inset-0 overflow-hidden pointer-events-none z-0 hidden">
+    <!-- Static Dissolve Grain Film -->
+    <div class="absolute inset-0 noise-overlay"></div>
+    
+    <!-- Matte Dark Gradient -->
+    <div class="absolute bottom-0 w-full h-[50vh] bg-gradient-to-t from-black via-black/85 to-transparent z-10"></div>
+    
+    <!-- Rising Shadow Smoke Canvas Plate -->
+    <div id="void-dust" class="absolute inset-0"></div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!--                          WEB FRONTEND APPMASK                            -->
+  <!-- ========================================================================= -->
+
+  <div class="relative z-20 max-w-5xl mx-auto px-4 py-8 sm:py-16 flex flex-col min-h-screen">
+    
+    <!-- Title / Headline Branding -->
+    <header class="text-center mb-10 space-y-4 relative z-20">
+      <div id="app-logo" class="inline-block">
+        <!-- Generates Title according to level -->
+      </div>
+      
+      <p id="app-subtitle" class="text-lg sm:text-xl max-w-2xl mx-auto opacity-60">
+        Um plano de 1 semana organizado, pesado e eficiente. Escolha seu nível e não desista.
+      </p>
+
+      <!-- Level Difficulty Nav Selectors -->
+      <div id="level-nav-container" class="flex flex-wrap justify-center gap-3 pt-6">
+        <!-- Script injects Level Pills here -->
+      </div>
+    </header>
+
+    <!-- Weekly Days Carousel Selectors -->
+    <div id="days-nav-container" class="flex overflow-x-auto pb-4 mb-4 -mx-4 px-4 sm:mx-0 sm:px-0 gap-2 no-scrollbar">
+      <!-- Script injects Days cards pills here -->
+    </div>
+
+    <!-- Active Content Area -->
+    <div class="flex-1">
+      <div id="workout-card-container">
+        <!-- Script loads the corresponding level-day WorkoutCard here -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!--                         SCRIPTS / MODULE DEPS                          -->
+  <!-- ========================================================================= -->
+
+  <!-- Unpkg Lucide Icons script converter -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Core Javascript app file -->
+  <script src="./script.js"></script>
+
+</body>
+</html>
